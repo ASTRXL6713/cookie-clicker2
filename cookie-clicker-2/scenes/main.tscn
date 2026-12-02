@@ -2,7 +2,67 @@
 
 [ext_resource type="Script" uid="uid://diokrw7an8q5o" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://cl3jhhh4hskle" path="res://assets or idk/cookie.png" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://cev7h261vpmxk" path="res://assets or idk/sunburst.png" id="2_o6xl0"]
+[ext_resource type="Script" uid="uid://bqxib0l1le7wg" path="res://scripts/animations.gd" id="2_tefeu"]
 [ext_resource type="Script" uid="uid://dxrtkxngwph6x" path="res://scripts/stats.gd" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://qv3e31adgpon" path="res://scripts/destroy 1sec.gd" id="3_tipki"]
+[ext_resource type="FontFile" uid="uid://bihev7tqpj3ad" path="res://fonts!!!/Fredoka-Bold.ttf" id="4_tbgi4"]
+[ext_resource type="FontFile" uid="uid://07lhi8an3psv" path="res://fonts!!!/Fredoka-Regular.ttf" id="5_tefeu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0.36852038, 0.5647645, 1, 1)
+
+[sub_resource type="Animation" id="Animation_tipki"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_85g3d"]
+resource_name = "spin_bg"
+length = 30.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 29.9667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_choun"]
+_data = {
+&"RESET": SubResource("Animation_tipki"),
+&"spin_bg": SubResource("Animation_85g3d")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwdj6"]
+bg_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3483"]
+content_margin_left = 20.0
+content_margin_top = 5.0
+content_margin_right = 20.0
+content_margin_bottom = 5.0
+bg_color = Color(0.20902929, 0.43638965, 0.99997836, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="main" type="Control" unique_id=324242120]
 layout_mode = 3
@@ -13,35 +73,128 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0wfyh")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=44008449]
+[node name="indicators" type="Control" parent="." unique_id=2003766757]
+top_level = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="template" type="Label" parent="indicators" unique_id=477094200]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 31.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 25
+text = "+0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_tipki")
+
+[node name="destroytimer" type="Timer" parent="indicators/template" unique_id=1973682353]
+
+[node name="leftpanel" type="Panel" parent="." unique_id=1261897828]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 825.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+
+[node name="background" type="TextureRect" parent="leftpanel" unique_id=1665055174]
+modulate = Color(1, 1, 1, 0.78431374)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.1, 1.1)
+pivot_offset = Vector2(412, 324)
+texture = ExtResource("2_o6xl0")
+expand_mode = 1
 
-[node name="big cookie" type="TextureButton" parent="CenterContainer" unique_id=1800223067]
+[node name="MarginContainer" type="MarginContainer" parent="leftpanel" unique_id=797135517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+script = ExtResource("2_tefeu")
+
+[node name="stats" type="VBoxContainer" parent="leftpanel/MarginContainer" unique_id=935664094]
+layout_mode = 2
+script = ExtResource("3_sugp2")
+
+[node name="cookies" type="Label" parent="leftpanel/MarginContainer/stats" unique_id=1006827161]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 45
+text = "0 cookies"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cookiesps" type="Label" parent="leftpanel/MarginContainer/stats" unique_id=1614573238]
+layout_mode = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_tefeu")
+theme_override_font_sizes/font_size = 25
+text = "0 PER SECOND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="leftpanel/MarginContainer" unique_id=44008449]
+layout_mode = 2
+
+[node name="big cookie" type="TextureButton" parent="leftpanel/MarginContainer/CenterContainer2" unique_id=1800223067]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 texture_normal = ExtResource("1_o5qli")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="stats" type="VBoxContainer" parent="." unique_id=935664094]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 23.0
-grow_horizontal = 2
-script = ExtResource("3_sugp2")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="leftpanel" unique_id=2058102797]
+libraries/ = SubResource("AnimationLibrary_choun")
+autoplay = &"spin_bg"
 
-[node name="cookies" type="Label" parent="stats" unique_id=1006827161]
-layout_mode = 2
-theme_override_font_sizes/font_size = 45
-text = "0 cookies"
+[node name="rightpanel" type="Panel" parent="." unique_id=1507381613]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -327.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kwdj6")
+
+[node name="Label" type="Label" parent="rightpanel" unique_id=2079928005]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -147.0
+offset_top = 15.0
+offset_right = 147.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_s3483")
+text = "UPGRADES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="cookies_changed" from="." to="stats" method="_on_main_cookies_changed"]
-[connection signal="button_down" from="CenterContainer/big cookie" to="." method="_on_cookie_button_down"]
+[connection signal="cookie_clicked" from="." to="leftpanel/MarginContainer" method="_on_main_cookie_clicked"]
+[connection signal="cookies_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cookies_changed"]
+[connection signal="timeout" from="indicators/template/destroytimer" to="indicators/template" method="_on_destroytimer_timeout"]
+[connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="." method="_on_cookie_button_down"]
+[connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_down"]
+[connection signal="button_up" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_up"]

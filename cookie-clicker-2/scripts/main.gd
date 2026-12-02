@@ -7,6 +7,7 @@ var cookies = 0
 var amountperclick = 1
 
 signal cookies_changed
+signal cookie_clicked
 
 func _ready() -> void:
 	load_data()
@@ -32,4 +33,5 @@ func load_data():
 func _on_cookie_button_down() -> void:
 	cookies += amountperclick
 	emit_signal("cookies_changed", cookies)
+	emit_signal("cookie_clicked", amountperclick)
 	save_data()
