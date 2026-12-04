@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://qv3e31adgpon" path="res://scripts/destroy 1sec.gd" id="3_tipki"]
 [ext_resource type="FontFile" uid="uid://bihev7tqpj3ad" path="res://fonts!!!/Fredoka-Bold.ttf" id="4_tbgi4"]
 [ext_resource type="FontFile" uid="uid://07lhi8an3psv" path="res://fonts!!!/Fredoka-Regular.ttf" id="5_tefeu"]
+[ext_resource type="StyleBox" uid="uid://di62cp2vc5cnp" path="res://styles/upgradebtns.tres" id="9_choun"]
+[ext_resource type="Texture2D" uid="uid://bnpe862teyi8f" path="res://assets or idk/cursor-img.png" id="10_ya4ey"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -191,6 +193,36 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_s3483")
 text = "UPGRADES"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="cursorupgrade" type="Button" parent="rightpanel" unique_id=572004073]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = -229.0
+offset_right = 147.5
+offset_bottom = -165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("9_choun")
+text = "cursor      +1cps    "
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/cursorupgrade" unique_id=14116785]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 7.0
+offset_right = 62.0
+offset_bottom = 57.0
+rotation = 0.20943952
+pivot_offset = Vector2(25, 25)
+texture = ExtResource("10_ya4ey")
+expand_mode = 1
 
 [connection signal="cookie_clicked" from="." to="leftpanel/MarginContainer" method="_on_main_cookie_clicked"]
 [connection signal="cookies_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cookies_changed"]
