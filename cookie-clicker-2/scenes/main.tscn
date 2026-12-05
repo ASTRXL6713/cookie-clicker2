@@ -10,23 +10,25 @@
 [ext_resource type="FontFile" uid="uid://07lhi8an3psv" path="res://fonts!!!/Fredoka-Regular.ttf" id="5_tefeu"]
 [ext_resource type="StyleBox" uid="uid://di62cp2vc5cnp" path="res://styles/upgradebtns.tres" id="9_choun"]
 [ext_resource type="Texture2D" uid="uid://bnpe862teyi8f" path="res://assets or idk/cursor-img.png" id="10_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://6bercq4f8v4t" path="res://assets or idk/factory.png" id="11_ya4ey"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
 
 [sub_resource type="Animation" id="Animation_tipki"]
-length = 0.001
+length = 30.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("background:rotation")
+tracks/0/path = NodePath("MarginContainer2:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0]
+"values": [0.0, 6.2831855]
 }
 
 [sub_resource type="Animation" id="Animation_85g3d"]
@@ -36,7 +38,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("background:rotation")
+tracks/0/path = NodePath("MarginContainer2/CenterContainer/background:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -107,19 +109,28 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
 
-[node name="background" type="TextureRect" parent="leftpanel" unique_id=1665055174]
-modulate = Color(1, 1, 1, 0.78431374)
+[node name="MarginContainer2" type="MarginContainer" parent="leftpanel" unique_id=1801972424]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 4.399994
-offset_right = -318.1819
-offset_bottom = 0.4000244
+offset_right = -326.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.1, 1.1)
-pivot_offset = Vector2(412, 324)
+pivot_offset = Vector2(413, 390)
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="CenterContainer" type="CenterContainer" parent="leftpanel/MarginContainer2" unique_id=1392616007]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="background" type="TextureRect" parent="leftpanel/MarginContainer2/CenterContainer" unique_id=1665055174]
+modulate = Color(1, 1, 1, 0.78431374)
+custom_minimum_size = Vector2(700, 700)
+layout_mode = 2
 texture = ExtResource("2_o6xl0")
 expand_mode = 1
 
@@ -161,6 +172,7 @@ vertical_alignment = 1
 
 [node name="CenterContainer2" type="CenterContainer" parent="leftpanel/MarginContainer" unique_id=44008449]
 layout_mode = 2
+offset_transform_enabled = true
 
 [node name="big cookie" type="TextureButton" parent="leftpanel/MarginContainer/CenterContainer2" unique_id=1800223067]
 custom_minimum_size = Vector2(200, 200)
@@ -171,7 +183,7 @@ stretch_mode = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="leftpanel" unique_id=2058102797]
 libraries/ = SubResource("AnimationLibrary_choun")
-autoplay = &"spin_bg"
+autoplay = &"RESET"
 
 [node name="rightpanel" type="Panel" parent="." unique_id=1507381613]
 layout_mode = 1
@@ -218,13 +230,14 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = ExtResource("9_choun")
 
-[node name="TextureRect" type="TextureRect" parent="rightpanel/cursorupgrade" unique_id=14116785]
+[node name="cursorpng" type="TextureRect" parent="rightpanel/cursorupgrade" unique_id=14116785]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 10.0
 offset_right = 52.0
 offset_bottom = 50.0
 pivot_offset = Vector2(25, 25)
+mouse_filter = 2
 texture = ExtResource("10_ya4ey")
 expand_mode = 1
 
@@ -260,12 +273,85 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 text = "  1"
 vertical_alignment = 1
 
+[node name="factoryupgrade" type="Button" parent="rightpanel" unique_id=1452692873]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = -158.58
+offset_right = 147.5
+offset_bottom = -94.58
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("9_choun")
+
+[node name="factorypng" type="TextureRect" parent="rightpanel/factoryupgrade" unique_id=1625505684]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 52.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+mouse_filter = 2
+texture = ExtResource("11_ya4ey")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/factoryupgrade" unique_id=275653569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="rightpanel/factoryupgrade/HBoxContainer" unique_id=685187394]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "factory"
+
+[node name="TextureRect2" type="TextureRect" parent="rightpanel/factoryupgrade/HBoxContainer" unique_id=89484015]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_o5qli")
+expand_mode = 3
+
+[node name="factoryprice" type="Label" parent="rightpanel/factoryupgrade/HBoxContainer" unique_id=1273499921]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "  1"
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=546962055]
+visible = false
+layout_mode = 0
+offset_left = 1079.0
+offset_top = 636.0
+offset_right = 1152.0
+offset_bottom = 659.0
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 9
+text = "lukaku was here"
+
 [connection signal="cookie_clicked" from="." to="leftpanel/MarginContainer" method="_on_main_cookie_clicked"]
 [connection signal="cookies_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cookies_changed"]
 [connection signal="cps_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cps_changed"]
 [connection signal="cursor_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cursor_price_changed"]
+[connection signal="factory_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_factory_price_changed"]
 [connection signal="timeout" from="indicators/template/destroytimer" to="indicators/template" method="_on_destroytimer_timeout"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="." method="_on_cookie_button_down"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_down"]
 [connection signal="button_up" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_up"]
 [connection signal="pressed" from="rightpanel/cursorupgrade" to="." method="_on_cursorupgrade_pressed"]
+[connection signal="pressed" from="rightpanel/factoryupgrade" to="." method="_on_factoryupgrade_pressed"]
