@@ -2,24 +2,56 @@ extends Control
 
 const save_path = "user://userdata.save"
 
+## variables (all of them)
 
-var cookies = 0
-var amountperclick = 1
+var cookies : int = 0
+var amountperclick : int = 1
+var cps : int = 0
+var cursor_price : int = 10
+var cursor_pwr : int = 1
 
-signal cookies_changed
-signal cookie_clicked
+@onready var cps_timer: Timer = $cpstimer
+
+##signals for stat changes
+
+@warning_ignore("unused_signal")
+signal cookies_changed(click_amount: int)
+@warning_ignore("unused_signal")
+signal cookie_clicked(new_cps: int)
+@warning_ignore("unused_signal")
+signal cursor_price_changed(new_cursor_price: int)
+@warning_ignore("unused_signal")
+signal cps_changed(new_cps: int)	
+
+## loading save and startinng cps timer
 
 func _ready() -> void:
 	load_data()
-	emit_signal("cookies_changed", cookies)
+	cps_timer.wait_time = 1.0
+	cps_timer.timeout.connect(_on_cps_timer_timeout)
+	cps_timer.start()
+	_emit_all_stats()
+
+## loading stats
+
+func _emit_all_stats() -> void:
+	cookies_changed.emit(cookies)
+	cps_changed.emit(cps)
+	cursor_price_changed.emit(cursor_price)
+	
+## saving cookies cps and upgrade prices
 
 func save_data():
 	var data = {
-		"cookies": cookies
+		"cookies": cookies,
+		"amountperclick": amountperclick,
+		"cps": cps,
+		"cursor_price": cursor_price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
 	file.close()
+	
 func load_data():
 	if FileAccess.file_exists(save_path):
 		var file = FileAccess.open(save_path, FileAccess.READ)
@@ -27,11 +59,34 @@ func load_data():
 		file.close()
 		if typeof(data) == TYPE_DICTIONARY:
 			cookies = data.get("cookies", 0)
+			amountperclick = data.get("amountperclick", 1)
+			cps = data.get("cps", 0)
+			cursor_price = data.get("cursor_price", 10)
 	else:
 		save_data()
 
+## cookie pressing
+
 func _on_cookie_button_down() -> void:
 	cookies += amountperclick
-	emit_signal("cookies_changed", cookies)
-	emit_signal("cookie_clicked", amountperclick)
+	cookies_changed.emit(cookies)
+	cookie_clicked.emit(amountperclick)
 	save_data()
+
+## buying the cursor upgrade
+
+func _on_cursorupgrade_pressed() -> void:
+	if cookies >= cursor_price:
+		cookies -= cursor_price
+		cps += cursor_pwr
+		cursor_price = max(cursor_price + 1, int(cursor_price * 1.4))
+		_emit_all_stats()
+		save_data()
+
+##cps timer
+
+func _on_cps_timer_timeout() -> void:
+	if cps >0:
+		cookies += cps
+		cookies_changed.emit(cookies)
+		save_data()

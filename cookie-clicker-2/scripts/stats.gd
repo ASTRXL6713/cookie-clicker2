@@ -1,7 +1,21 @@
 extends VBoxContainer
 
-@onready var cookies: Label = $cookies
+@onready var cookies_label: Label = $cookies
+@onready var cps_label: Label = $cookiesps
+@onready var cursor_price_label: Label = %cursorprice
 
+## cookies changing
 
-func _on_main_cookies_changed(amount) -> void:
-	cookies.text = str(amount) + " cookies" 
+func _on_main_cookies_changed(amount: int) -> void:
+	cookies_label.text = str(amount) + " cookies"
+	
+	## cps changing
+	
+func _on_main_cps_changed(new_cps: int) -> void:
+	cps_label.text = str(new_cps) + " per second"
+	
+	##cursor price changed
+	
+func _on_main_cursor_price_changed(new_price: int) -> void:
+	cursor_price_label.text = str(new_price)
+	
