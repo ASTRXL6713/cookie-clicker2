@@ -90,7 +90,7 @@ func _on_cookie_button_down() -> void:
 	cookie_clicked.emit(amountperclick)
 	save_data()
 
-## buying the cursor upgrade
+## buying the cursor upgrade`x
 
 func _on_cursorupgrade_pressed() -> void:
 	if cookies >= cursor_price:
