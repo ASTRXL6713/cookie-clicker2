@@ -9,8 +9,10 @@ var amountperclick : int = 1
 var cps : int = 0
 var cursor_price : int = 10
 var cursor_pwr : int = 1
-var factory_price : int = 1000
+var factory_price : int = 100
 var factory_pwr : int = 10
+var farm_price : int = 1000
+var farm_pwr : int = 100
 
 @onready var cps_timer: Timer = $cpstimer
 
@@ -26,6 +28,8 @@ signal cursor_price_changed(new_cursor_price: int)
 signal cps_changed(new_cps: int)
 @warning_ignore("unused_signal")
 signal factory_price_changed(new_factory_price: int)
+@warning_ignore("unused_signal")
+signal farm_price_changed(new_farm_price: int)
 
 
 
@@ -46,6 +50,7 @@ func _emit_all_stats() -> void:
 	cps_changed.emit(cps)
 	cursor_price_changed.emit(cursor_price)
 	factory_price_changed.emit(factory_price)
+	farm_price_changed.emit(farm_price)
 	
 ## saving cookies cps and upgrade prices
 
@@ -56,6 +61,7 @@ func save_data():
 		"cps": cps,
 		"cursor_price": cursor_price,
 		"factory_price": factory_price,
+		"farm_price": farm_price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -71,7 +77,8 @@ func load_data():
 			amountperclick = data.get("amountperclick", 1)
 			cps = data.get("cps", 0)
 			cursor_price = data.get("cursor_price", 10)
-			factory_price = data.get("factory_price", 1000)
+			factory_price = data.get("factory_price", 100)
+			farm_price = data.get("farm_price", 1000)
 	else:
 		save_data()
 
@@ -89,7 +96,7 @@ func _on_cursorupgrade_pressed() -> void:
 	if cookies >= cursor_price:
 		cookies -= cursor_price
 		cps += cursor_pwr
-		cursor_price = max(cursor_price + 1, int(cursor_price * 1.4))
+		cursor_price = max(cursor_price + 1, int(cursor_price * 1.15))
 		_emit_all_stats()
 		save_data()
 
@@ -99,10 +106,20 @@ func _on_factoryupgrade_pressed() -> void:
 	if cookies >= factory_price:
 		cookies -= factory_price
 		cps += factory_pwr
-		factory_price = max(factory_price + 1, int(factory_price * 1.2))
+		factory_price = max(factory_price + 1, int(factory_price * 1.15))
 		_emit_all_stats()
 		save_data()
 
+## buying farm upgrade
+
+func _on_farmupgrade_pressed() -> void:
+	if cookies >= farm_price:
+		cookies -= farm_price
+		cps += farm_pwr
+		farm_price = max(farm_price + 1, int(farm_price * 1.15))
+		_emit_all_stats()
+		save_data()
+		
 ##cps timer
 
 func _on_cps_timer_timeout() -> void:

@@ -4,6 +4,7 @@ extends VBoxContainer
 @onready var cps_label: Label = $cookiesps
 @onready var cursor_price_label: Label = %cursorprice
 @onready var factory_price_label: Label = %factoryprice
+@onready var farmprice: Label = $"../../../rightpanel/farmupgrade/HBoxContainer/farmprice"
 
 ## cookies changing
 
@@ -23,5 +24,6 @@ func _on_main_cursor_price_changed(new_price: int) -> void:
 func _on_main_factory_price_changed(new_factory_price: int) -> void:
 	factory_price_label.text = str(new_factory_price)
 
-
+func _on_main_farm_price_changed(new_farm_price: int) -> void:
+	farmprice.text = str(new_farm_price)
 	

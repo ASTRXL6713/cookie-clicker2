@@ -333,6 +333,65 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 text = "  1"
 vertical_alignment = 1
 
+[node name="farmupgrade" type="Button" parent="rightpanel" unique_id=1971865876]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = -86.774994
+offset_right = 147.5
+offset_bottom = -22.774841
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("9_choun")
+
+[node name="farmpng" type="TextureRect" parent="rightpanel/farmupgrade" unique_id=1454562211]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 52.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+mouse_filter = 2
+texture = ExtResource("11_ya4ey")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/farmupgrade" unique_id=99944758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="rightpanel/farmupgrade/HBoxContainer" unique_id=1982835617]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "farm"
+
+[node name="TextureRect2" type="TextureRect" parent="rightpanel/farmupgrade/HBoxContainer" unique_id=375795948]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_o5qli")
+expand_mode = 3
+
+[node name="farmprice" type="Label" parent="rightpanel/farmupgrade/HBoxContainer" unique_id=1360055724]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "  1"
+vertical_alignment = 1
+
 [node name="Label" type="Label" parent="." unique_id=546962055]
 visible = false
 layout_mode = 0
@@ -349,9 +408,11 @@ text = "lukaku was here"
 [connection signal="cps_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cps_changed"]
 [connection signal="cursor_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cursor_price_changed"]
 [connection signal="factory_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_factory_price_changed"]
+[connection signal="farm_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_farm_price_changed"]
 [connection signal="timeout" from="indicators/template/destroytimer" to="indicators/template" method="_on_destroytimer_timeout"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="." method="_on_cookie_button_down"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_down"]
 [connection signal="button_up" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_up"]
 [connection signal="pressed" from="rightpanel/cursorupgrade" to="." method="_on_cursorupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/factoryupgrade" to="." method="_on_factoryupgrade_pressed"]
+[connection signal="pressed" from="rightpanel/farmupgrade" to="." method="_on_farmupgrade_pressed"]
