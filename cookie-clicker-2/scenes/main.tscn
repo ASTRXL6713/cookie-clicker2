@@ -10,7 +10,8 @@
 [ext_resource type="FontFile" uid="uid://07lhi8an3psv" path="res://fonts!!!/Fredoka-Regular.ttf" id="5_tefeu"]
 [ext_resource type="StyleBox" uid="uid://di62cp2vc5cnp" path="res://styles/upgradebtns.tres" id="9_choun"]
 [ext_resource type="Texture2D" uid="uid://bnpe862teyi8f" path="res://assets or idk/cursor-img.png" id="10_ya4ey"]
-[ext_resource type="Texture2D" uid="uid://6bercq4f8v4t" path="res://assets or idk/factory.png" id="11_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://c67f56lfujtxq" path="res://assets or idk/factory (2).png" id="11_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://vyl0xhsndi0v" path="res://assets or idk/farm.png" id="12_eb6dy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -291,6 +292,7 @@ theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = ExtResource("9_choun")
 
 [node name="factorypng" type="TextureRect" parent="rightpanel/factoryupgrade" unique_id=1625505684]
+texture_filter = 1
 layout_mode = 0
 offset_left = 12.0
 offset_top = 10.0
@@ -351,6 +353,7 @@ theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = ExtResource("9_choun")
 
 [node name="farmpng" type="TextureRect" parent="rightpanel/farmupgrade" unique_id=1454562211]
+texture_filter = 1
 layout_mode = 0
 offset_left = 12.0
 offset_top = 10.0
@@ -358,7 +361,7 @@ offset_right = 52.0
 offset_bottom = 50.0
 pivot_offset = Vector2(25, 25)
 mouse_filter = 2
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("12_eb6dy")
 expand_mode = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/farmupgrade" unique_id=99944758]

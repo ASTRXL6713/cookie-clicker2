@@ -96,7 +96,7 @@ func _on_cursorupgrade_pressed() -> void:
 	if cookies >= cursor_price:
 		cookies -= cursor_price
 		cps += cursor_pwr
-		cursor_price = max(cursor_price + 1, int(cursor_price * 1.15))
+		cursor_price = max(cursor_price + 1, int(cursor_price * 1.2))
 		_emit_all_stats()
 		save_data()
 
@@ -106,7 +106,7 @@ func _on_factoryupgrade_pressed() -> void:
 	if cookies >= factory_price:
 		cookies -= factory_price
 		cps += factory_pwr
-		factory_price = max(factory_price + 1, int(factory_price * 1.15))
+		factory_price = max(factory_price + 1, int(factory_price * 1.2))
 		_emit_all_stats()
 		save_data()
 
@@ -116,7 +116,7 @@ func _on_farmupgrade_pressed() -> void:
 	if cookies >= farm_price:
 		cookies -= farm_price
 		cps += farm_pwr
-		farm_price = max(farm_price + 1, int(farm_price * 1.15))
+		farm_price = max(farm_price + 1, int(farm_price * 1.2))
 		_emit_all_stats()
 		save_data()
 		
