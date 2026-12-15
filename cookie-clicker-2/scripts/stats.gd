@@ -4,7 +4,10 @@ extends VBoxContainer
 @onready var cps_label: Label = $cookiesps
 @onready var cursor_price_label: Label = %cursorprice
 @onready var factory_price_label: Label = %factoryprice
-@onready var farmprice: Label = $"../../../rightpanel/farmupgrade/HBoxContainer/farmprice"
+@onready var farmprice: Label = %farmprice
+@onready var mineprice: Label = %mineprice
+
+
 
 
 
@@ -39,9 +42,17 @@ func _on_main_cps_changed(new_cps: int) -> void:
 func _on_main_cursor_price_changed(new_price: int) -> void:
 	cursor_price_label.text = format_number(new_price)
 
+	##factory price changed
+
 func _on_main_factory_price_changed(new_factory_price: int) -> void:
 	factory_price_label.text = format_number(new_factory_price)
 
+	##farm price changed
+
 func _on_main_farm_price_changed(new_farm_price: int) -> void:
 	farmprice.text = format_number(new_farm_price)
-	
+
+	##mine price changed
+
+func _on_main_mine_price_changed(new_mine_price: int) -> void:
+	mineprice.text = format_number(new_mine_price)

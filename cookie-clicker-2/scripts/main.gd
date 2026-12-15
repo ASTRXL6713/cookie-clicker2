@@ -13,6 +13,8 @@ var factory_price : int = 100
 var factory_pwr : int = 10
 var farm_price : int = 1000
 var farm_pwr : int = 100
+var mine_price : int = 10000
+var mine_pwr : int = 1000
 
 @onready var cps_timer: Timer = $cpstimer
 
@@ -30,6 +32,8 @@ signal cps_changed(new_cps: int)
 signal factory_price_changed(new_factory_price: int)
 @warning_ignore("unused_signal")
 signal farm_price_changed(new_farm_price: int)
+@warning_ignore("unused_signal")
+signal mine_price_changed(new_mine_price: int)
 
 
 
@@ -51,6 +55,7 @@ func _emit_all_stats() -> void:
 	cursor_price_changed.emit(cursor_price)
 	factory_price_changed.emit(factory_price)
 	farm_price_changed.emit(farm_price)
+	mine_price_changed.emit(mine_price)
 	
 ## saving cookies cps and upgrade prices
 
@@ -62,6 +67,7 @@ func save_data():
 		"cursor_price": cursor_price,
 		"factory_price": factory_price,
 		"farm_price": farm_price,
+		"mine_price": mine_price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -79,6 +85,7 @@ func load_data():
 			cursor_price = data.get("cursor_price", 10)
 			factory_price = data.get("factory_price", 100)
 			farm_price = data.get("farm_price", 1000)
+			mine_price = data.get("mine_price", 10000)
 	else:
 		save_data()
 
@@ -119,7 +126,17 @@ func _on_farmupgrade_pressed() -> void:
 		farm_price = max(farm_price + 1, int(farm_price * 1.2))
 		_emit_all_stats()
 		save_data()
-		
+
+##buying mine upgrade
+
+func _on_mineupgrade_pressed() -> void:
+	if cookies >= mine_price:
+		cookies-= mine_price
+		cps += mine_pwr
+		mine_price = max(mine_price + 1, int(mine_price * 1.2))
+		_emit_all_stats()
+		save_data()
+
 ##cps timer
 
 func _on_cps_timer_timeout() -> void:
