@@ -458,6 +458,67 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 text = "  1"
 vertical_alignment = 1
 
+[node name="bankupgrade" type="Button" parent="rightpanel" unique_id=513605571]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = 51.0
+offset_right = 147.5
+offset_bottom = 115.000275
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("9_choun")
+
+[node name="bankpng" type="TextureRect" parent="rightpanel/bankupgrade" unique_id=1100829302]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 52.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+mouse_filter = 2
+texture = ExtResource("13_trceg")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/bankupgrade" unique_id=1625193060]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=558708847]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "placeholder"
+
+[node name="TextureRect2" type="TextureRect" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=1551650343]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_o5qli")
+expand_mode = 3
+
+[node name="bankprice" type="Label" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=1271002490]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "  1"
+vertical_alignment = 1
+
 [node name="Label" type="Label" parent="." unique_id=546962055]
 visible = false
 layout_mode = 0
@@ -469,6 +530,7 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 theme_override_font_sizes/font_size = 9
 text = "lukaku was here"
 
+[connection signal="bank_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_bank_price_changed"]
 [connection signal="cookie_clicked" from="." to="leftpanel/MarginContainer" method="_on_main_cookie_clicked"]
 [connection signal="cookies_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cookies_changed"]
 [connection signal="cps_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_cps_changed"]
@@ -484,3 +546,4 @@ text = "lukaku was here"
 [connection signal="pressed" from="rightpanel/factoryupgrade" to="." method="_on_factoryupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/farmupgrade" to="." method="_on_farmupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/mineupgrade" to="." method="_on_mineupgrade_pressed"]
+[connection signal="pressed" from="rightpanel/bankupgrade" to="." method="_on_bankupgrade_pressed"]

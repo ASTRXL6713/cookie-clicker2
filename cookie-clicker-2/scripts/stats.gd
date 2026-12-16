@@ -6,6 +6,7 @@ extends VBoxContainer
 @onready var factory_price_label: Label = %factoryprice
 @onready var farmprice: Label = %farmprice
 @onready var mineprice: Label = %mineprice
+@onready var bankprice: Label = %bankprice
 
 
 
@@ -56,3 +57,8 @@ func _on_main_farm_price_changed(new_farm_price: int) -> void:
 
 func _on_main_mine_price_changed(new_mine_price: int) -> void:
 	mineprice.text = format_number(new_mine_price)
+	
+## bank price changed
+func _on_main_bank_price_changed(new_bank_price: int) -> void:
+	bankprice.text = format_number(new_bank_price)
+	
