@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c67f56lfujtxq" path="res://assets or idk/factory (2).png" id="11_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://vyl0xhsndi0v" path="res://assets or idk/farm.png" id="12_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://81p8xjfmptdt" path="res://assets or idk/mine.png" id="13_trceg"]
+[ext_resource type="Texture2D" uid="uid://db4hxmfjwbj4a" path="res://assets or idk/pixil-frame-0.png" id="14_a8y0u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -484,7 +485,7 @@ offset_right = 52.0
 offset_bottom = 50.0
 pivot_offset = Vector2(25, 25)
 mouse_filter = 2
-texture = ExtResource("13_trceg")
+texture = ExtResource("14_a8y0u")
 expand_mode = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/bankupgrade" unique_id=1625193060]
@@ -501,7 +502,7 @@ theme_override_constants/separation = 10
 [node name="Label" type="Label" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=558708847]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_tbgi4")
-text = "placeholder"
+text = "rocket"
 
 [node name="TextureRect2" type="TextureRect" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=1551650343]
 custom_minimum_size = Vector2(20, 20)

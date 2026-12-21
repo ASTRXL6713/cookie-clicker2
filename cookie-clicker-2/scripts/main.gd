@@ -4,7 +4,7 @@ const save_path = "user://userdata.save"
 
 ## variables (all of them)
 
-var cookies : int = 0
+var cookies : int = 1
 var amountperclick : int = 1
 var cps : int = 0
 var cursor_price : int = 10
