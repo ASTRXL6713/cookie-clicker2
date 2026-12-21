@@ -15,8 +15,10 @@ var farm_price : int = 1000
 var farm_pwr : int = 100
 var mine_price : int = 10000
 var mine_pwr : int = 1000
-var bank_price : int = 100000
-var bank_pwr : int = 10000
+var rocket_price : int = 100000
+var rocket_pwr : int = 10000
+var bank_price : int = 1000000
+var bank_pwr : int = 100000
 
 @onready var cps_timer: Timer = $cpstimer
 
@@ -37,12 +39,14 @@ signal farm_price_changed(new_farm_price: int)
 @warning_ignore("unused_signal")
 signal mine_price_changed(new_mine_price: int)
 @warning_ignore("unused_signal")
+signal rocket_price_changed(new_rocket_price: int)
+@warning_ignore("unused_signal")
 signal bank_price_changed(new_bank_price: int)
 
 
 
 
-## loading save and startinng cps timer
+## loading save and starting cps timer
 
 func _ready() -> void:
 	load_data()
@@ -60,6 +64,7 @@ func _emit_all_stats() -> void:
 	factory_price_changed.emit(factory_price)
 	farm_price_changed.emit(farm_price)
 	mine_price_changed.emit(mine_price)
+	rocket_price_changed.emit(rocket_price)
 	bank_price_changed.emit(bank_price)
 	
 ## saving cookies cps and upgrade prices
@@ -73,7 +78,8 @@ func save_data():
 		"factory_price": factory_price,
 		"farm_price": farm_price,
 		"mine_price": mine_price,
-		"bank_price": bank_price
+		"rocket_price": rocket_price,
+		"bank_price": bank_price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -92,7 +98,8 @@ func load_data():
 			factory_price = data.get("factory_price", 100)
 			farm_price = data.get("farm_price", 1000)
 			mine_price = data.get("mine_price", 10000)
-			bank_price = data.get("bank_price", 100000)
+			rocket_price = data.get("bank_price", 100000)
+			bank_price = data.get("bank_price", 1000000)
 	else:
 		save_data()
 
@@ -138,7 +145,7 @@ func _on_farmupgrade_pressed() -> void:
 
 func _on_mineupgrade_pressed() -> void:
 	if cookies >= mine_price:
-		cookies-= mine_price
+		cookies -= mine_price
 		cps += mine_pwr
 		mine_price = max(mine_price + 1, int(mine_price * 1.2))
 		_emit_all_stats()
@@ -146,11 +153,11 @@ func _on_mineupgrade_pressed() -> void:
 
 ## buying bank price
 
-func _on_bankupgrade_pressed() -> void:
-	if cookies >= bank_price:
-		cookies-= bank_price
-		cps += bank_pwr
-		bank_price = max(bank_price + 1, int(bank_price * 1.2))
+func _on_rocketupgrade_pressed() -> void:
+	if cookies >= rocket_price:
+		cookies -= rocket_price
+		cps += rocket_pwr
+		rocket_price = max(rocket_price + 1, int(rocket_price * 1.2))
 		_emit_all_stats()
 		save_data()
 
@@ -162,3 +169,12 @@ func _on_cps_timer_timeout() -> void:
 		cookies_changed.emit(cookies)
 		save_data()
 		
+
+
+func _on_bankupgrade_pressed() -> void:
+	if cookies >= bank_price:
+		cookies -= bank_price
+		cps += bank_pwr
+		bank_price = max(bank_price + 1, int(bank_price * 1.2))
+		_emit_all_stats()
+		save_data()

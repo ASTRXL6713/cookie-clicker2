@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://vyl0xhsndi0v" path="res://assets or idk/farm.png" id="12_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://81p8xjfmptdt" path="res://assets or idk/mine.png" id="13_trceg"]
 [ext_resource type="Texture2D" uid="uid://db4hxmfjwbj4a" path="res://assets or idk/pixil-frame-0.png" id="14_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://0ncufhd7l1nk" path="res://assets or idk/pixil-frame-0(1).png" id="15_jkv2x"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -459,7 +460,7 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 text = "  1"
 vertical_alignment = 1
 
-[node name="bankupgrade" type="Button" parent="rightpanel" unique_id=513605571]
+[node name="rocketupgrade" type="Button" parent="rightpanel" unique_id=513605571]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -476,7 +477,7 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = ExtResource("9_choun")
 
-[node name="bankpng" type="TextureRect" parent="rightpanel/bankupgrade" unique_id=1100829302]
+[node name="rocketpng" type="TextureRect" parent="rightpanel/rocketupgrade" unique_id=1100829302]
 texture_filter = 1
 layout_mode = 0
 offset_left = 12.0
@@ -488,7 +489,7 @@ mouse_filter = 2
 texture = ExtResource("14_a8y0u")
 expand_mode = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/bankupgrade" unique_id=1625193060]
+[node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/rocketupgrade" unique_id=1625193060]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -499,12 +500,12 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=558708847]
+[node name="Label" type="Label" parent="rightpanel/rocketupgrade/HBoxContainer" unique_id=558708847]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_tbgi4")
 text = "rocket"
 
-[node name="TextureRect2" type="TextureRect" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=1551650343]
+[node name="TextureRect2" type="TextureRect" parent="rightpanel/rocketupgrade/HBoxContainer" unique_id=1551650343]
 custom_minimum_size = Vector2(20, 20)
 custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
@@ -513,7 +514,68 @@ mouse_filter = 2
 texture = ExtResource("1_o5qli")
 expand_mode = 3
 
-[node name="bankprice" type="Label" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=1271002490]
+[node name="rocketprice" type="Label" parent="rightpanel/rocketupgrade/HBoxContainer" unique_id=1271002490]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "  1"
+vertical_alignment = 1
+
+[node name="bankupgrade" type="Button" parent="rightpanel" unique_id=1586526698]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = 121.0
+offset_right = 147.5
+offset_bottom = 185.00027
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("9_choun")
+
+[node name="bankpng" type="TextureRect" parent="rightpanel/bankupgrade" unique_id=644422967]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 52.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+mouse_filter = 2
+texture = ExtResource("15_jkv2x")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/bankupgrade" unique_id=1805930012]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=268050016]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "bank"
+
+[node name="TextureRect2" type="TextureRect" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=259815213]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_o5qli")
+expand_mode = 3
+
+[node name="bankprice" type="Label" parent="rightpanel/bankupgrade/HBoxContainer" unique_id=1208796918]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_tbgi4")
@@ -539,6 +601,7 @@ text = "lukaku was here"
 [connection signal="factory_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_factory_price_changed"]
 [connection signal="farm_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_farm_price_changed"]
 [connection signal="mine_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_mine_price_changed"]
+[connection signal="rocket_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_rocket_price_changed"]
 [connection signal="timeout" from="indicators/template/destroytimer" to="indicators/template" method="_on_destroytimer_timeout"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="." method="_on_cookie_button_down"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_down"]
@@ -547,4 +610,5 @@ text = "lukaku was here"
 [connection signal="pressed" from="rightpanel/factoryupgrade" to="." method="_on_factoryupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/farmupgrade" to="." method="_on_farmupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/mineupgrade" to="." method="_on_mineupgrade_pressed"]
+[connection signal="pressed" from="rightpanel/rocketupgrade" to="." method="_on_rocketupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/bankupgrade" to="." method="_on_bankupgrade_pressed"]
