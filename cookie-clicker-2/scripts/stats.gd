@@ -14,21 +14,23 @@ extends VBoxContainer
 
 
 
-## putting , in numbers for better visual
+## shortening numbers after countless youtube videos and online forums it works
 
-func format_number(number: int) -> String:
-	var formatted = str(number)
-	var result = "" 
-	var count = 0
-	
-	for i in range(formatted.length() -1, -1, -1):
-		result = formatted[i] + result
-		count += 1
-		
-		if count % 3 == 0 and i > 0:
-			result = "," + result
-		
-	return result
+func format_number(number: float) -> String:
+	var suffixes = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No"]
+
+	var tier = 0
+	var value = number
+
+	while value >= 1000.0 and tier < suffixes.size() - 1:
+		value /= 1000.0
+		tier += 1
+
+	if tier == 0:
+		return str(int(number))
+
+	return "%.1f%s" % [value, suffixes[tier]]
+	##for future me %.1f%s tells godot to display 1decimal place and the suffix dont forget this
 
 ## cookies changing
 
