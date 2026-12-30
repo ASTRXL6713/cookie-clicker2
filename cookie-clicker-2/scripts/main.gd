@@ -4,7 +4,7 @@ const save_path = "user://userdata.save"
 
 ## variables (all of them)
 
-var cookies : int = 1
+var cookies : int = 0
 var amountperclick : int = 1
 var cps : int = 0
 var cursor_price : int = 10
@@ -96,7 +96,9 @@ func save_data():
 		"gold_cursor_purchased": gold_cursor_purchased,
 		"gold_cursor_price": gold_cursor_price,
 		"diamond_cursor_purchased": diamond_cursor_purchased,
-		"diamond_cursor_price": diamond_cursor_price
+		"diamond_cursor_price": diamond_cursor_price,
+		"emerald_cursor_purchased": emerald_cursor_purchased,
+		"emerald_cursor_price": emerald_cursor_price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -121,6 +123,8 @@ func load_data():
 			gold_cursor_purchased = data.get("gold_cursor_purchased", false)
 			diamond_cursor_price = data.get("diamond_cursor_price", 20000)
 			diamond_cursor_purchased = data.get("diamond_cursor_purchased", false)
+			emerald_cursor_price = data.get("emerald_cursor_price", 80000)
+			emerald_cursor_purchased = data.get("emerald_cursor_purchased", false)
 	else:
 		save_data()
 
