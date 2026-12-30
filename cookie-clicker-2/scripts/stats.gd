@@ -30,7 +30,12 @@ func format_number(number: float) -> String:
 		return str(int(number))
 
 	return "%.1f%s" % [value, suffixes[tier]]
-	##for future me %.1f%s tells godot to display 1decimal place and the suffix dont forget this
+	##for future me %.1f%s tells godot to display 1decimal place and the suffix dont forget this	
+
+
+##big cookie clicked
+
+
 
 ## cookies changing
 

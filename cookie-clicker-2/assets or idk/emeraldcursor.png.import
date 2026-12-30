@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnpe862teyi8f"
-path="res://.godot/imported/cursor-img.png-f7ee310655c7a91c0dc6019520a19883.ctex"
+uid="uid://cn8sbaqdpe3yu"
+path="res://.godot/imported/emeraldcursor.png-05f2a784486c822d0eef1adc5be27488.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets or idk/cursor-img.png"
-dest_files=["res://.godot/imported/cursor-img.png-f7ee310655c7a91c0dc6019520a19883.ctex"]
+source_file="res://assets or idk/emeraldcursor.png"
+dest_files=["res://.godot/imported/emeraldcursor.png-05f2a784486c822d0eef1adc5be27488.ctex"]
 
 [params]
 

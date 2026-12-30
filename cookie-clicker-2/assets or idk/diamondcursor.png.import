@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db4hxmfjwbj4a"
-path="res://.godot/imported/pixil-frame-0.png-b9dd4403e819ff2eccd2f7233ba36ed1.ctex"
+uid="uid://ca677ueuoeapd"
+path="res://.godot/imported/diamondcursor.png-2b571e1a4ad5fbfb2fafe23dbe129124.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets or idk/pixil-frame-0.png"
-dest_files=["res://.godot/imported/pixil-frame-0.png-b9dd4403e819ff2eccd2f7233ba36ed1.ctex"]
+source_file="res://assets or idk/diamondcursor.png"
+dest_files=["res://.godot/imported/diamondcursor.png-2b571e1a4ad5fbfb2fafe23dbe129124.ctex"]
 
 [params]
 

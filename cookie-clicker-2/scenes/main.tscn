@@ -9,12 +9,17 @@
 [ext_resource type="FontFile" uid="uid://bihev7tqpj3ad" path="res://fonts!!!/Fredoka-Bold.ttf" id="4_tbgi4"]
 [ext_resource type="FontFile" uid="uid://07lhi8an3psv" path="res://fonts!!!/Fredoka-Regular.ttf" id="5_tefeu"]
 [ext_resource type="StyleBox" uid="uid://di62cp2vc5cnp" path="res://styles/upgradebtns.tres" id="9_choun"]
-[ext_resource type="Texture2D" uid="uid://bnpe862teyi8f" path="res://assets or idk/cursor-img.png" id="10_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://bbr64rgox7hh0" path="res://assets or idk/cursor.png" id="10_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://c67f56lfujtxq" path="res://assets or idk/factory (2).png" id="11_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://vyl0xhsndi0v" path="res://assets or idk/farm.png" id="12_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://81p8xjfmptdt" path="res://assets or idk/mine.png" id="13_trceg"]
-[ext_resource type="Texture2D" uid="uid://db4hxmfjwbj4a" path="res://assets or idk/pixil-frame-0.png" id="14_a8y0u"]
-[ext_resource type="Texture2D" uid="uid://0ncufhd7l1nk" path="res://assets or idk/pixil-frame-0(1).png" id="15_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://db4hxmfjwbj4a" path="res://assets or idk/rocket.png" id="14_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://0ncufhd7l1nk" path="res://assets or idk/bank.png" id="15_jkv2x"]
+[ext_resource type="Script" uid="uid://d2uq14i13gds7" path="res://scripts/tooltipinteract.gd" id="16_0ld40"]
+[ext_resource type="PackedScene" uid="uid://bwvym4tfr1rki" path="res://scenes/tooltip.tscn" id="16_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://cax052sb0xjvi" path="res://assets or idk/goldcursor.png" id="16_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://ca677ueuoeapd" path="res://assets or idk/diamondcursor.png" id="17_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://cn8sbaqdpe3yu" path="res://assets or idk/emeraldcursor.png" id="20_gqmmt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -202,10 +207,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kwdj6")
 
 [node name="MarginContainer" type="MarginContainer" parent="rightpanel" unique_id=264481925]
 layout_mode = 0
-offset_left = 35.0
+offset_left = 41.0
 offset_top = 102.0
 offset_right = 310.0
-offset_bottom = 506.0
+offset_bottom = 442.0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="rightpanel/MarginContainer" unique_id=1886371416]
 layout_mode = 2
@@ -221,6 +226,7 @@ theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = ExtResource("9_choun")
 
 [node name="cursorpng" type="TextureRect" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer/cursorupgrade" unique_id=14116785]
+texture_filter = 1
 layout_mode = 0
 offset_left = 12.0
 offset_top = 10.0
@@ -228,7 +234,7 @@ offset_right = 52.0
 offset_bottom = 50.0
 pivot_offset = Vector2(25, 25)
 mouse_filter = 2
-texture = ExtResource("10_ya4ey")
+texture = ExtResource("10_jkv2x")
 expand_mode = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer/cursorupgrade" unique_id=1475581235]
@@ -518,6 +524,204 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 text = "  1"
 vertical_alignment = 1
 
+[node name="MarginContainer2" type="MarginContainer" parent="rightpanel" unique_id=2055297010]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.5
+offset_top = 143.0
+offset_right = 127.5
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="rightpanel/MarginContainer2" unique_id=1559936887]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="rightpanel/MarginContainer2/ScrollContainer" unique_id=1003369237]
+layout_mode = 2
+columns = 5
+
+[node name="goldcursor" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=515318879]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+script = ExtResource("16_0ld40")
+description = "[b]golden cursor[/b]
+
+2x click power
+cost: 5k cookies"
+
+[node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/goldcursor" unique_id=2013191451 instance=ExtResource("16_dp3eg")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 190.0
+offset_bottom = 100.0
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/goldcursor" unique_id=1733630342]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("16_jbj1t")
+
+[node name="diamondcursor" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=271216587]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+script = ExtResource("16_0ld40")
+description = "[b]diamond cursor[/b]
+
+4x click power
+cost: 20k cookies"
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/diamondcursor" unique_id=1522833849]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("17_dp3eg")
+
+[node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/diamondcursor" unique_id=1804540579 instance=ExtResource("16_dp3eg")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 190.0
+offset_bottom = 100.0
+
+[node name="emeraldcursor" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=856717161]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+script = ExtResource("16_0ld40")
+description = "[b]emerald cursor[/b]
+
+8x click power
+cost: 40k cookies"
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/emeraldcursor" unique_id=1733944375]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("20_gqmmt")
+
+[node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/emeraldcursor" unique_id=566986407 instance=ExtResource("16_dp3eg")]
+layout_mode = 0
+
+[node name="Button3" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1936738483]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button3" unique_id=158399366]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button4" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=2042787636]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button4" unique_id=1668693488]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button5" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1692913549]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button5" unique_id=561463621]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button6" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=927112036]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button6" unique_id=575105057]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button7" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1777311230]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button7" unique_id=890347579]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button8" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=2098453745]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button8" unique_id=1187304802]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button9" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=576017664]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button9" unique_id=1553913461]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button10" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1458918912]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button10" unique_id=1272104868]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button11" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=441153673]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button11" unique_id=40933999]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button12" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1415240591]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button12" unique_id=667226485]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button13" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1351331660]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button13" unique_id=429968339]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button14" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1272270376]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button14" unique_id=556041554]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Label" type="Label" parent="rightpanel" unique_id=2079928005]
 layout_mode = 1
 anchors_preset = 5
@@ -565,3 +769,6 @@ text = "lukaku was here"
 [connection signal="pressed" from="rightpanel/MarginContainer/ScrollContainer/GridContainer/mineupgrade" to="." method="_on_mineupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer/ScrollContainer/GridContainer/rocketupgrade" to="." method="_on_rocketupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer/ScrollContainer/GridContainer/bankupgrade" to="." method="_on_bankupgrade_pressed"]
+[connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/goldcursor" to="." method="_on_goldcursor_pressed"]
+[connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/diamondcursor" to="." method="_on_diamondcursor_pressed"]
+[connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/emeraldcursor" to="." method="_on_emeraldursor_pressed"]

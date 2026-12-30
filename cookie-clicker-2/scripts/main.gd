@@ -19,11 +19,17 @@ var rocket_price : int = 100000
 var rocket_pwr : int = 10000
 var bank_price : int = 1000000
 var bank_pwr : int = 100000
+var gold_cursor_price : int = 5000
+var gold_cursor_purchased : bool = false
+var diamond_cursor_price : int = 20000
+var diamond_cursor_purchased : bool = false
+var emerald_cursor_price : int = 80000
+var emerald_cursor_purchased : bool = false
 
 @onready var cps_timer: Timer = $cpstimer
 
-##signals for stat changes
 
+##signals for stat changes
 @warning_ignore("unused_signal")
 signal cookies_changed(click_amount: int)
 @warning_ignore("unused_signal")
@@ -50,6 +56,13 @@ signal bank_price_changed(new_bank_price: int)
 
 func _ready() -> void:
 	load_data()
+	if gold_cursor_purchased:
+		goldcursor_button.hide()
+	if diamond_cursor_purchased:
+		diamondcursor_button.hide()
+	if emerald_cursor_purchased:
+		emeraldcursor_button.hide()
+		
 	cps_timer.wait_time = 1.0
 	cps_timer.timeout.connect(_on_cps_timer_timeout)
 	cps_timer.start()
@@ -80,6 +93,10 @@ func save_data():
 		"mine_price": mine_price,
 		"rocket_price": rocket_price,
 		"bank_price": bank_price,
+		"gold_cursor_purchased": gold_cursor_purchased,
+		"gold_cursor_price": gold_cursor_price,
+		"diamond_cursor_purchased": diamond_cursor_purchased,
+		"diamond_cursor_price": diamond_cursor_price
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -100,6 +117,10 @@ func load_data():
 			mine_price = data.get("mine_price", 10000)
 			rocket_price = data.get("bank_price", 100000)
 			bank_price = data.get("bank_price", 1000000)
+			gold_cursor_price = data.get("gold_cursor_price", 5000)
+			gold_cursor_purchased = data.get("gold_cursor_purchased", false)
+			diamond_cursor_price = data.get("diamond_cursor_price", 20000)
+			diamond_cursor_purchased = data.get("diamond_cursor_purchased", false)
 	else:
 		save_data()
 
@@ -158,6 +179,52 @@ func _on_rocketupgrade_pressed() -> void:
 		cookies -= rocket_price
 		cps += rocket_pwr
 		rocket_price = max(rocket_price + 1, int(rocket_price * 1.2))
+		_emit_all_stats()
+		save_data()
+
+##buying golden cursor
+
+@onready var goldcursor_button: Button = %goldcursor
+
+func _on_goldcursor_pressed() -> void:
+	if gold_cursor_purchased:
+		return
+	if cookies >= gold_cursor_price:
+		cookies -= gold_cursor_price
+		amountperclick *= 2
+		gold_cursor_purchased = true
+		goldcursor_button.hide()
+		_emit_all_stats()
+		save_data()
+
+## buying diamond cursor
+
+@onready var diamondcursor_button: Button = %diamondcursor
+
+func _on_diamondcursor_pressed() -> void:
+	if diamond_cursor_purchased:
+		return
+	if  cookies >= diamond_cursor_price:
+		cookies-= diamond_cursor_price
+		amountperclick *= 4
+		diamond_cursor_purchased = true
+		diamondcursor_button.hide()
+		_emit_all_stats()
+		save_data()
+
+## buying emerald cursor
+
+@onready var emeraldcursor_button: Button = %emeraldcursor
+
+
+func _on_emeraldursor_pressed() -> void:
+	if emerald_cursor_purchased:
+		return
+	if cookies >= emerald_cursor_price:
+		cookies-= emerald_cursor_price
+		amountperclick *= 8
+		emerald_cursor_purchased = true
+		emeraldcursor_button.hide()
 		_emit_all_stats()
 		save_data()
 

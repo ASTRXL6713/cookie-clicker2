@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bwvym4tfr1rki"]
+
+[ext_resource type="Script" uid="uid://cy7nbc62f5md0" path="res://scripts/tooltip.gd" id="1_7dicn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jhs6h"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 0.74509805)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Tooltip" type="PanelContainer" unique_id=2013191451]
+top_level = true
+z_index = 14
+custom_maximum_size = Vector2(-1, 100)
+offset_left = -880.0
+offset_top = -467.0
+offset_right = -690.0
+offset_bottom = -367.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jhs6h")
+script = ExtResource("1_7dicn")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2016499929]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+theme_override_font_sizes/bold_italics_font_size = 11
+theme_override_font_sizes/italics_font_size = 11
+theme_override_font_sizes/mono_font_size = 11
+bbcode_enabled = true
+fit_content = true
