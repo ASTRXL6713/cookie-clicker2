@@ -25,6 +25,9 @@ var diamond_cursor_price : int = 20000
 var diamond_cursor_purchased : bool = false
 var emerald_cursor_price : int = 80000
 var emerald_cursor_purchased : bool = false
+var minecart_price : int = 40000
+var minecart_purchased : bool = false
+var mine_total_pwr : int = 0
 
 @onready var cps_timer: Timer = $cpstimer
 
@@ -62,6 +65,8 @@ func _ready() -> void:
 		diamondcursor_button.hide()
 	if emerald_cursor_purchased:
 		emeraldcursor_button.hide()
+	if minecart_purchased:
+		minecart_button.hide()
 		
 	cps_timer.wait_time = 1.0
 	cps_timer.timeout.connect(_on_cps_timer_timeout)
@@ -99,6 +104,8 @@ func save_data():
 		"diamond_cursor_price": diamond_cursor_price,
 		"emerald_cursor_purchased": emerald_cursor_purchased,
 		"emerald_cursor_price": emerald_cursor_price,
+		"minecart_purchased": minecart_purchased,
+		"minecart_price": minecart_price,
 	}
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_var(data)
@@ -125,6 +132,8 @@ func load_data():
 			diamond_cursor_purchased = data.get("diamond_cursor_purchased", false)
 			emerald_cursor_price = data.get("emerald_cursor_price", 80000)
 			emerald_cursor_purchased = data.get("emerald_cursor_purchased", false)
+			minecart_price = data.get("minecart_price", 40000)
+			minecart_purchased = data.get("minecart_purchased", false)
 	else:
 		save_data()
 
@@ -171,6 +180,7 @@ func _on_farmupgrade_pressed() -> void:
 func _on_mineupgrade_pressed() -> void:
 	if cookies >= mine_price:
 		cookies -= mine_price
+		mine_total_pwr + mine_pwr
 		cps += mine_pwr
 		mine_price = max(mine_price + 1, int(mine_price * 1.2))
 		_emit_all_stats()
@@ -229,6 +239,23 @@ func _on_emeraldursor_pressed() -> void:
 		amountperclick *= 8
 		emerald_cursor_purchased = true
 		emeraldcursor_button.hide()
+		_emit_all_stats()
+		save_data()
+
+##buying minecart upgrade
+
+@onready var minecart_button: Button = %minecart
+
+func _on_minecart_pressed() -> void:
+	if minecart_purchased:
+		return
+	if cookies >= minecart_price:
+		cookies-= minecart_price
+		cps -= mine_total_pwr
+		mine_pwr *= 2
+		cps += mine_total_pwr
+		minecart_purchased = true
+		minecart_button.hide()
 		_emit_all_stats()
 		save_data()
 

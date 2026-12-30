@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cax052sb0xjvi" path="res://assets or idk/goldcursor.png" id="16_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://ca677ueuoeapd" path="res://assets or idk/diamondcursor.png" id="17_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://cn8sbaqdpe3yu" path="res://assets or idk/emeraldcursor.png" id="20_gqmmt"]
+[ext_resource type="Texture2D" uid="uid://oo2sosrgpuw3" path="res://assets or idk/minecart.png" id="21_yc10j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -613,15 +614,35 @@ texture = ExtResource("20_gqmmt")
 
 [node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/emeraldcursor" unique_id=566986407 instance=ExtResource("16_dp3eg")]
 layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 190.0
+offset_bottom = 100.0
 
-[node name="Button3" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1936738483]
+[node name="minecart" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1936738483]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
+script = ExtResource("16_0ld40")
+description = "[b]minecart[/b]
 
-[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button3" unique_id=158399366]
+mines work 2x faster
+cost: 40k cookies"
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/minecart" unique_id=158399366]
+texture_filter = 1
 layout_mode = 0
+offset_top = -4.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 36.0
+texture = ExtResource("21_yc10j")
+
+[node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/minecart" unique_id=329877118 instance=ExtResource("16_dp3eg")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 190.0
+offset_bottom = 100.0
 
 [node name="Button4" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=2042787636]
 custom_minimum_size = Vector2(40, 40)
@@ -772,3 +793,4 @@ text = "lukaku was here"
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/goldcursor" to="." method="_on_goldcursor_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/diamondcursor" to="." method="_on_diamondcursor_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/emeraldcursor" to="." method="_on_emeraldursor_pressed"]
+[connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/minecart" to="." method="_on_minecart_pressed"]
