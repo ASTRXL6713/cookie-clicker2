@@ -117,7 +117,7 @@ func load_data():
 			factory_price = data.get("factory_price", 100)
 			farm_price = data.get("farm_price", 1000)
 			mine_price = data.get("mine_price", 10000)
-			rocket_price = data.get("bank_price", 100000)
+			rocket_price = data.get("rocket_price", 100000)
 			bank_price = data.get("bank_price", 1000000)
 			gold_cursor_price = data.get("gold_cursor_price", 5000)
 			gold_cursor_purchased = data.get("gold_cursor_purchased", false)
