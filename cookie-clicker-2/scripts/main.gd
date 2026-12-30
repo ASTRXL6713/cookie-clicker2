@@ -41,6 +41,11 @@ var buildings := {
 		"power": 100000,
 		"owned": 0
 	},
+	"temple": {
+		"price": 10000000,
+		"power": 1000000,
+		"owned": 0
+	}
 }
 
 ##extra upgrades
@@ -63,8 +68,12 @@ var special_upgrades := {
 	},
 	"minecart": {
 		"price":  40000,
-		"purchased":  false,
+		"purchased":  false
 	},
+	"fertilizer": {
+		"price": 60000,
+		"purchased": false
+	}
 
 }
 
@@ -80,6 +89,7 @@ signal farm_price_changed(new_farm_price: int)
 signal mine_price_changed(new_mine_price: int)
 signal rocket_price_changed(new_rocket_price: int)
 signal bank_price_changed(new_bank_price: int)
+signal temple_price_changed(new_temple_price: int)
 
 ##onready variables
 
@@ -89,6 +99,8 @@ signal bank_price_changed(new_bank_price: int)
 @onready var diamondcursor_button: Button = %diamondcursor
 @onready var emeraldcursor_button: Button = %emeraldcursor
 @onready var minecart_button: Button = %minecart
+@onready var fertilizer_button: Button = %fertilizer
+
 
 	##ready func
 
@@ -156,7 +168,12 @@ func _on_rocketupgrade_pressed() -> void:
 
 func _on_bankupgrade_pressed() -> void:
 	buy_building("bank")
-
+	
+	##buying temple
+	
+func _on_templeupgrade_pressed() -> void:
+	buy_building("temple")
+	
 	## buying special upgrades
 
 func buy_special_upgrade(id: String) -> void:
@@ -189,8 +206,22 @@ func buy_special_upgrade(id: String) -> void:
 		var new_mine_power: int = (
 			buildings["mine"]["power"] * buildings["mine"]["owned"]
 		)
-		
+	
 		cps += new_mine_power
+		
+	if id == "fertilizer":
+		var old_farm_power: int = (
+			buildings["farm"]["power"] * buildings["farm"]["owned"]
+		)
+		
+		cps -= old_farm_power
+		buildings["farm"]["power"] *= 2
+		
+		var new_farm_power: int = (
+			buildings["farm"]["power"] * buildings["farm"]["owned"]
+		)
+		
+		cps += new_farm_power
 	
 	elif upgrade.has("multiplier"):
 		amountperclick *= upgrade["multiplier"]
@@ -219,7 +250,12 @@ func _on_emeraldcursor_pressed() -> void:
 	
 func _on_minecart_pressed() -> void:
 	buy_special_upgrade("minecart")
-
+	
+	##buying fertilizer
+	
+func _on_fertilizer_pressed() -> void:
+	buy_special_upgrade("fertilizer")
+	
 	## hiding already purchased special upgrades
 
 func update_special_upgrade_buttons():
@@ -227,6 +263,7 @@ func update_special_upgrade_buttons():
 	diamondcursor_button.visible =  not special_upgrades["diamond_cursor"]["purchased"]
 	emeraldcursor_button.visible =  not special_upgrades["emerald_cursor"]["purchased"]
 	minecart_button.visible =  not special_upgrades["minecart"]["purchased"]
+	fertilizer_button.visible = not special_upgrades["fertilizer"]["purchased"]
 	
 	##clicking the cookie
 
@@ -258,6 +295,7 @@ func _emit_all_stats() -> void:
 	mine_price_changed.emit(buildings["mine"]["price"])
 	rocket_price_changed.emit(buildings["rocket"]["price"])
 	bank_price_changed.emit(buildings["bank"]["price"])
+	temple_price_changed.emit(buildings["temple"]["price"])
 	
 	##saving 
 	
@@ -285,39 +323,36 @@ func save_data() -> void:
 	
 func load_data() -> void:
 	if not FileAccess.file_exists(save_path):
-		push_error("no save file to load.")
+		save_data()
 		return
-	
+
 	var file = FileAccess.open(save_path, FileAccess.READ)
-	
+
 	if file == null:
-		push_error("could not open save file to read")
+		push_error("Could not open save file.")
 		return
-	
-	
+
 	var data = file.get_var()
 	file.close()
-		
+
 	if typeof(data) != TYPE_DICTIONARY:
-		push_warning("invalid save.")
+		push_warning("Invalid save.")
 		return
-	
+
 	cookies = data.get("cookies", 0)
 	amountperclick = data.get("amountperclick", 1)
 	cps = data.get("cps", 0)
-	
-	
-	##loading buildings
+
 	if data.has("buildings"):
 		for id in buildings:
-			if [buildings].has(id):
+			if data["buildings"].has(id):
 				for key in buildings[id]:
 					if data["buildings"][id].has(key):
-						buildings[id][key] = data.get["buildings"][id][key]
-	##loading special upgrades
+						buildings[id][key] = data["buildings"][id][key]
+
 	if data.has("special_upgrades"):
 		for id in special_upgrades:
-			if [special_upgrades].has(id):
+			if data["special_upgrades"].has(id):
 				for key in special_upgrades[id]:
 					if data["special_upgrades"][id].has(key):
-						special_upgrades[id][key] = data.get["special_upgrades"][id][key]
+						special_upgrades[id][key] = data["special_upgrades"][id][key]

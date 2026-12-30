@@ -8,6 +8,7 @@ extends VBoxContainer
 @onready var mineprice: Label = %mineprice
 @onready var rocketprice: Label = %rocketprice
 @onready var bankprice: Label = %bankprice
+@onready var templeprice: Label = %templeprice
 
 
 
@@ -76,3 +77,8 @@ func _on_main_rocket_price_changed(new_rocket_price: int) -> void:
 
 func _on_main_bank_price_changed(new_bank_price: int) -> void:
 	bankprice.text = format_number(new_bank_price)
+
+##temple price changed
+
+func _on_main_temple_price_changed(new_temple_price: int) -> void:
+	templeprice.text = format_number(new_temple_price)

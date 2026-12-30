@@ -18,9 +18,11 @@
 [ext_resource type="Script" uid="uid://d2uq14i13gds7" path="res://scripts/tooltipinteract.gd" id="16_0ld40"]
 [ext_resource type="PackedScene" uid="uid://bwvym4tfr1rki" path="res://scenes/tooltip.tscn" id="16_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://cax052sb0xjvi" path="res://assets or idk/goldcursor.png" id="16_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://d2s2ng1gfil6u" path="res://assets or idk/temple.png" id="16_jscy8"]
 [ext_resource type="Texture2D" uid="uid://ca677ueuoeapd" path="res://assets or idk/diamondcursor.png" id="17_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://cn8sbaqdpe3yu" path="res://assets or idk/emeraldcursor.png" id="20_gqmmt"]
 [ext_resource type="Texture2D" uid="uid://oo2sosrgpuw3" path="res://assets or idk/minecart.png" id="21_yc10j"]
+[ext_resource type="Texture2D" uid="uid://qpf3u3btlrou" path="res://assets or idk/fertilizer.png" id="23_pm3ni"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -525,6 +527,57 @@ theme_override_fonts/font = ExtResource("4_tbgi4")
 text = "  1"
 vertical_alignment = 1
 
+[node name="templeupgrade" type="Button" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer" unique_id=1932507821]
+custom_minimum_size = Vector2(250, 64)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("9_choun")
+
+[node name="templepng" type="TextureRect" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer/templeupgrade" unique_id=975902355]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 52.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+mouse_filter = 2
+texture = ExtResource("16_jscy8")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer/templeupgrade" unique_id=130849914]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer/templeupgrade/HBoxContainer" unique_id=1660228031]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "temple"
+
+[node name="TextureRect2" type="TextureRect" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer/templeupgrade/HBoxContainer" unique_id=1313719169]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_o5qli")
+expand_mode = 3
+
+[node name="templeprice" type="Label" parent="rightpanel/MarginContainer/ScrollContainer/GridContainer/templeupgrade/HBoxContainer" unique_id=828861327]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "  1"
+vertical_alignment = 1
+
 [node name="MarginContainer2" type="MarginContainer" parent="rightpanel" unique_id=2055297010]
 layout_mode = 1
 anchors_preset = 8
@@ -644,14 +697,25 @@ offset_top = 0.0
 offset_right = 190.0
 offset_bottom = 100.0
 
-[node name="Button4" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=2042787636]
+[node name="fertilizer" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=2042787636]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
+script = ExtResource("16_0ld40")
+description = "[b]fertilizer[/b]
 
-[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button4" unique_id=1668693488]
+plants grow 2x faster
+cost: 60k cookies"
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/fertilizer" unique_id=1668693488]
+texture_filter = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("23_pm3ni")
+
+[node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/fertilizer" unique_id=1503162709 instance=ExtResource("16_dp3eg")]
+layout_mode = 0
 
 [node name="Button5" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1692913549]
 custom_minimum_size = Vector2(40, 40)
@@ -780,6 +844,7 @@ text = "lukaku was here"
 [connection signal="farm_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_farm_price_changed"]
 [connection signal="mine_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_mine_price_changed"]
 [connection signal="rocket_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_rocket_price_changed"]
+[connection signal="temple_price_changed" from="." to="leftpanel/MarginContainer/stats" method="_on_main_temple_price_changed"]
 [connection signal="timeout" from="indicators/template/destroytimer" to="indicators/template" method="_on_destroytimer_timeout"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="." method="_on_cookie_button_down"]
 [connection signal="button_down" from="leftpanel/MarginContainer/CenterContainer2/big cookie" to="leftpanel/MarginContainer" method="_on_big_cookie_button_down"]
@@ -790,7 +855,9 @@ text = "lukaku was here"
 [connection signal="pressed" from="rightpanel/MarginContainer/ScrollContainer/GridContainer/mineupgrade" to="." method="_on_mineupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer/ScrollContainer/GridContainer/rocketupgrade" to="." method="_on_rocketupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer/ScrollContainer/GridContainer/bankupgrade" to="." method="_on_bankupgrade_pressed"]
+[connection signal="pressed" from="rightpanel/MarginContainer/ScrollContainer/GridContainer/templeupgrade" to="." method="_on_templeupgrade_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/goldcursor" to="." method="_on_goldcursor_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/diamondcursor" to="." method="_on_diamondcursor_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/emeraldcursor" to="." method="_on_emeraldursor_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/minecart" to="." method="_on_minecart_pressed"]
+[connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/fertilizer" to="." method="_on_fertilizer_pressed"]
