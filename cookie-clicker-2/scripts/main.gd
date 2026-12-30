@@ -86,6 +86,12 @@ var special_upgrades := {
 		"building": "rocket",
 		"multiplier": 2
 	},
+	"stock": {
+		"price": 100000,
+		"purchased": false,
+		"building": "bank",
+		"multiplier": 2
+	},
 }
 
 ## Signals
@@ -113,6 +119,8 @@ signal temple_price_changed(new_temple_price: int)
 @onready var minecart_button: Button = %minecart
 @onready var fertilizer_button: Button = %fertilizer
 @onready var betterfuel_button: Button = %betterfuel
+@onready var stocks_button: Button = %stocks
+
 
 
 ## ready
@@ -268,6 +276,8 @@ func _on_fertilizer_pressed() -> void:
 func _on_betterfuel_pressed() -> void:
 	buy_special_upgrade("betterfuel")
 
+func _on_stocks_pressed() -> void:
+	buy_special_upgrade("stock")
 
 ## Hide purchased upgrades
 
@@ -278,6 +288,7 @@ func update_special_upgrade_buttons() -> void:
 	minecart_button.visible = not special_upgrades["minecart"]["purchased"]
 	fertilizer_button.visible = not special_upgrades["fertilizer"]["purchased"]
 	betterfuel_button.visible = not special_upgrades["betterfuel"]["purchased"]
+	stocks_button.visible = not special_upgrades["stock"]["purchased"]
 
 
 ## Clicking the cookie

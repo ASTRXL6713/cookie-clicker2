@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://oo2sosrgpuw3" path="res://assets or idk/minecart.png" id="21_yc10j"]
 [ext_resource type="Texture2D" uid="uid://qpf3u3btlrou" path="res://assets or idk/fertilizer.png" id="23_pm3ni"]
 [ext_resource type="Texture2D" uid="uid://6gwtumow1evu" path="res://assets or idk/fuel.png" id="24_y6deb"]
+[ext_resource type="Texture2D" uid="uid://lvwidjcxsba8" path="res://assets or idk/stocks.png" id="25_og1vs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(0.36852038, 0.5647645, 1, 1)
@@ -739,14 +740,25 @@ texture = ExtResource("24_y6deb")
 [node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/betterfuel" unique_id=786079014 instance=ExtResource("16_dp3eg")]
 layout_mode = 0
 
-[node name="Button6" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=927112036]
+[node name="stocks" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=927112036]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
+script = ExtResource("16_0ld40")
+description = "[b]stocks[/b]
 
-[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/Button6" unique_id=575105057]
+banks make 2x money
+cost: 100k cookies"
+
+[node name="TextureRect" type="TextureRect" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/stocks" unique_id=575105057]
+texture_filter = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("25_og1vs")
+
+[node name="Tooltip" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer/stocks" unique_id=1084835689 instance=ExtResource("16_dp3eg")]
+layout_mode = 0
 
 [node name="Button7" type="Button" parent="rightpanel/MarginContainer2/ScrollContainer/GridContainer" unique_id=1777311230]
 custom_minimum_size = Vector2(40, 40)
@@ -875,3 +887,4 @@ text = "lukaku was here"
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/minecart" to="." method="_on_minecart_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/fertilizer" to="." method="_on_fertilizer_pressed"]
 [connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/betterfuel" to="." method="_on_betterfuel_pressed"]
+[connection signal="pressed" from="rightpanel/MarginContainer2/ScrollContainer/GridContainer/stocks" to="." method="_on_stocks_pressed"]
