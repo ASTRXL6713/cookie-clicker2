@@ -68,6 +68,11 @@ var special_upgrades := {
 		"purchased": false,
 		"click_multiplier": 8
 	},
+	"obsidian_cursor": {
+		"price": 120000,
+		"purchased": false,
+		"click_multiplier": 32
+	},
 	"minecart": {
 		"price": 40000,
 		"purchased": false,
@@ -116,6 +121,7 @@ signal temple_price_changed(new_temple_price: int)
 @onready var goldcursor_button: Button = %goldcursor
 @onready var diamondcursor_button: Button = %diamondcursor
 @onready var emeraldcursor_button: Button = %emeraldcursor
+@onready var obsidiancursor_button: Button = %obsidiancursor
 @onready var minecart_button: Button = %minecart
 @onready var fertilizer_button: Button = %fertilizer
 @onready var betterfuel_button: Button = %betterfuel
@@ -267,6 +273,9 @@ func _on_diamondcursor_pressed() -> void:
 func _on_emeraldcursor_pressed() -> void:
 	buy_special_upgrade("emerald_cursor")
 
+func _on_obsidiancursor_pressed() -> void:
+	buy_special_upgrade("obsidian_cursor")
+	
 func _on_minecart_pressed() -> void:
 	buy_special_upgrade("minecart")
 
@@ -285,6 +294,7 @@ func update_special_upgrade_buttons() -> void:
 	goldcursor_button.visible = not special_upgrades["gold_cursor"]["purchased"]
 	diamondcursor_button.visible = not special_upgrades["diamond_cursor"]["purchased"]
 	emeraldcursor_button.visible = not special_upgrades["emerald_cursor"]["purchased"]
+	obsidiancursor_button.visible = not special_upgrades["obsidian_cursor"]["purchased"]
 	minecart_button.visible = not special_upgrades["minecart"]["purchased"]
 	fertilizer_button.visible = not special_upgrades["fertilizer"]["purchased"]
 	betterfuel_button.visible = not special_upgrades["betterfuel"]["purchased"]
